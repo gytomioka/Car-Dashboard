@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#101923">
+<title>Car Dashboard</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;background:#101923;color:#f5f7fa;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{overflow:auto}.app{min-height:100%;padding:12px;max-width:1200px;margin:0 auto}
+.header{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 10px}
+.brand{font-size:12px;letter-spacing:3px;color:#9eb2c6;font-weight:700}
+.hright{display:flex;align-items:center;gap:15px;color:#c4d2df;font-size:13px}
+.clock{font-size:25px;font-weight:600;letter-spacing:1px}
+.layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(210px,0.9fr);gap:12px}
+.card{background:#1c2b3a;border:1px solid #2a3d50;border-radius:17px;overflow:hidden}
+.maphead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
+.kicker{font-size:11px;letter-spacing:2px;color:#a9bdcf;font-weight:700}
+.waze-link{background:#2c526d;color:white;text-decoration:none;border-radius:20px;padding:8px 12px;font-size:12px;font-weight:700}
+.mapframe{height:calc(100vh - 148px);min-height:390px;max-height:690px;background:#24394c}
+.mapframe iframe{width:100%;height:100%;border:0;display:block}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.info{padding:15px}
+.info-top{display:flex;justify-content:space-between;align-items:flex-start}
+.time{font-size:40px;font-weight:300;letter-spacing:-2px}
+.date{color:#b4c3d1;font-size:12px;margin-top:4px}
+.weather{display:flex;align-items:center;gap:10px;margin-top:13px}
+.weathericon{font-size:34px}.temp{font-size:35px;font-weight:300}
+.muted{color:#afbfce;font-size:12px;margin-top:3px}
+.spotify{padding:16px;background:linear-gradient(145deg,#164c38,#1c2b3a)}
+.spotify-title{font-size:11px;letter-spacing:2px;color:#d3f4df;font-weight:700;margin-bottom:13px}
+.spotify-logo{font-size:33px;margin-bottom:7px}
+.spotify h2{font-size:22px;margin:0 0 5px}
+.spotify p{font-size:12px;color:#d0e5da;margin:0 0 15px;line-height:1.4}
+.bigbutton{display:block;text-align:center;text-decoration:none;background:#1ed760;color:#082514;border-radius:24px;padding:13px 10px;font-size:14px;font-weight:800}
+.secondary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.smallbutton{display:block;text-align:center;text-decoration:none;background:#30485f;color:#fff;border-radius:12px;padding:11px 5px;font-size:12px;font-weight:600}
+.shortcuts{padding:14px}
+.shortcuts .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.tile{background:#2a4055;color:#fff;text-decoration:none;border-radius:12px;min-height:67px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;font-size:12px;font-weight:600}
+.tile span{font-size:22px}
+.foot{color:#74899d;text-align:center;font-size:10px;padding:9px 0}
+@media(max-width:700px){
+ .layout{grid-template-columns:1fr}
+ .mapframe{height:48vh;min-height:280px}
+ .side{display:grid;grid-template-columns:1fr 1fr}
+ .shortcuts{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="header">
+  <div class="brand">CAR DASHBOARD</div>
+  <div class="hright"><span id="headerDate">--</span><span class="clock" id="headerClock">--:--</span></div>
+ </div>
+ <div class="layout">
+  <section class="card">
+   <div class="maphead">
+    <div class="kicker">WAZE · MAPA AO VIVO</div>
+    <a class="waze-link" href="https://www.waze.com/ul" target="_blank">ABRIR WAZE ↗</a>
+   </div>
+   <div class="mapframe">
+    <iframe title="Waze Live Map" src="https://embed.waze.com/iframe?zoom=13&lat=-23.1896&lon=-45.8841&pin=1" allowfullscreen loading="lazy"></iframe>
+   </div>
+  </section>
+  <aside class="side">
+   <section class="card info">
+    <div class="info-top">
+     <div><div class="kicker">HORA LOCAL</div><div class="time" id="time">--:--</div><div class="date" id="date">Carregando...</div></div>
+     <div style="font-size:24px">◷</div>
+    </div>
+    <div class="weather">
+     <div class="weathericon" id="weatherIcon">☀️</div>
+     <div><div class="temp" id="temp">--°</div><div class="muted" id="weatherText">Consultando clima...</div></div>
+    </div>
+    <div class="muted" id="location">São José dos Campos · SP</div>
+   </section>
+   <section class="card spotify">
+    <div class="spotify-title">MÚSICA</div>
+    <div class="spotify-logo">●♫</div>
+    <h2>Spotify</h2>
+    <p>Abra seu Spotify para reproduzir suas playlists e continuar ouvindo suas músicas.</p>
+    <a class="bigbutton" href="https://open.spotify.com/" target="_blank">ABRIR SPOTIFY ↗</a>
+    <div class="secondary">
+     <a class="smallbutton" href="https://open.spotify.com/collection/playlists" target="_blank">Playlists</a>
+     <a class="smallbutton" href="https://open.spotify.com/search" target="_blank">Buscar música</a>
+    </div>
+   </section>
+   <section class="card shortcuts">
+    <div class="kicker">ATALHOS RÁPIDOS</div>
+    <div class="grid">
+     <a class="tile" href="https://www.google.com/maps/" target="_blank"><span>⌖</span>Google Maps</a>
+     <a class="tile" href="https://maps.apple.com/" target="_blank"><span>◉</span>Apple Maps</a>
+     <a class="tile" href="https://www.waze.com/ul" target="_blank"><span>➤</span>Waze completo</a>
+     <a class="tile" href="https://music.youtube.com/" target="_blank"><span>♫</span>YouTube Music</a>
+    </div>
+   </section>
+  </aside>
+ </div>
+ <div class="foot">Waze Live Map incorporado · Trânsito em tempo real · Painel pessoal</div>
+</div>
+<script>
+function tick(){
+ var d=new Date(),h=d.getHours(),m=d.getMinutes(),clock=(h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+ document.getElementById("time").innerHTML=clock;document.getElementById("headerClock").innerHTML=clock;
+ var days=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+ var months=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+ var dt=days[d.getDay()]+", "+d.getDate()+" de "+months[d.getMonth()];
+ document.getElementById("date").innerHTML=dt;document.getElementById("headerDate").innerHTML=d.getDate()+"/"+(d.getMonth()+1);
+}
+function getJSON(url,cb){var x=new XMLHttpRequest();x.open("GET",url,true);x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300){try{cb(null,JSON.parse(x.responseText));}catch(e){cb(e);}}else cb(new Error("rede"));}};x.onerror=function(){cb(new Error("rede"));};x.send();}
+function weatherName(c){if(c===0)return ["☀️","Céu limpo"];if(c<=2)return ["🌤️","Parcialmente nublado"];if(c===3)return ["☁️","Nublado"];if(c===45||c===48)return ["🌫️","Neblina"];if(c>=51&&c<=67)return ["🌧️","Garoa ou chuva"];if(c>=71&&c<=77)return ["❄️","Neve"];if(c>=80&&c<=82)return ["🌦️","Pancadas de chuva"];if(c>=95)return ["⛈️","Trovoadas"];return ["🌡️","Condição atual"];}
+function weather(lat,lon,label){getJSON("https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,weather_code&timezone=auto",function(e,j){if(e||!j||!j.current){document.getElementById("weatherText").innerHTML="Clima indisponível";return;}var a=weatherName(j.current.weather_code);document.getElementById("weatherIcon").innerHTML=a[0];document.getElementById("temp").innerHTML=Math.round(j.current.temperature_2m)+"°";document.getElementById("weatherText").innerHTML=a[1];document.getElementById("location").innerHTML=label;});}
+function loadWeather(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){weather(p.coords.latitude,p.coords.longitude,"Sua localização atual");},function(){weather(-23.1896,-45.8841,"São José dos Campos · SP");},{timeout:7000,maximumAge:3600000});}else weather(-23.1896,-45.8841,"São José dos Campos · SP");}
+tick();setInterval(tick,10000);loadWeather();setInterval(loadWeather,1800000);
+</script>
+</body>
+</html>
